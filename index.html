@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Museo del Amor 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#ff4e8b,#ff9ecf);
+    font-family:'Georgia', serif;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+/* Corazones flotantes */
+.heart{
+    position:absolute;
+    bottom:-50px;
+    font-size:20px;
+    animation:float 6s linear infinite;
+    z-index:0;
+}
+
+@keyframes float{
+    0%{ transform:translateY(0) rotate(0deg); opacity:1; }
+    100%{ transform:translateY(-110vh) rotate(360deg); opacity:0; }
+}
+
+/* Encabezado */
+.header{
+    position:absolute;
+    top:40px;
+    text-align:center;
+    width:100%;
+    z-index:2;
+}
+
+.title{
+    font-size:2.2rem;
+    text-shadow:0 0 20px white;
+    margin-bottom:15px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4e8b;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+    margin:5px;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 15px white;
+}
+
+/* Carrusel */
+.room{
+    perspective:1400px;
+    z-index:2;
+}
+
+.carousel{
+    width:200px;
+    height:260px;
+    position:relative;
+    transform-style:preserve-3d;
+    animation:rotate 25s infinite linear;
+}
+
+@keyframes rotate{
+    from{ transform:rotateY(0deg); }
+    to{ transform:rotateY(360deg); }
+}
+
+.frame{
+    position:absolute;
+    width:200px;
+    height:260px;
+    background:#5a3e1b;
+    border:8px solid #d4af37;
+    border-radius:8px;
+    box-shadow:0 0 20px rgba(0,0,0,0.8);
+    overflow:hidden;
+}
+
+.frame:nth-child(1){ transform:rotateY(0deg) translateZ(350px); }
+.frame:nth-child(2){ transform:rotateY(60deg) translateZ(350px); }
+.frame:nth-child(3){ transform:rotateY(120deg) translateZ(350px); }
+.frame:nth-child(4){ transform:rotateY(180deg) translateZ(350px); }
+.frame:nth-child(5){ transform:rotateY(240deg) translateZ(350px); }
+.frame:nth-child(6){ transform:rotateY(300deg) translateZ(350px); }
+
+.frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* MODALES */
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    visibility:hidden;
+    transition:0.4s;
+    z-index:5;
+}
+
+.modal.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.modal-content{
+    background:white;
+    color:#ff4e8b;
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    max-width:420px;
+    box-shadow:0 0 40px rgba(255,255,255,0.7);
+    animation:scaleUp 0.5s ease;
+}
+
+@keyframes scaleUp{
+    from{ transform:scale(0.6); opacity:0; }
+    to{ transform:scale(1); opacity:1; }
+}
+
+/* Modal final más especial */
+.modal-final{
+    background:linear-gradient(135deg,#ff4e8b,#ff1f6d);
+    color:white;
+    box-shadow:0 0 50px white;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{ box-shadow:0 0 20px white; }
+    50%{ box-shadow:0 0 50px white; }
+    100%{ box-shadow:0 0 20px white; }
+}
+
+.close-final{
+    background:white;
+    color:#ff1f6d;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="title">💘 Nuestro San Valentín Desde el 08.02.2022 💘</div>
+    <button id="btnMensaje">💌 Ver Mensaje Especial</button>
+</div>
+
+<div class="room">
+    <div class="carousel">
+        <div class="frame"><img src="images/1.jpeg"></div>
+        <div class="frame"><img src="images/2.jpeg"></div>
+        <div class="frame"><img src="images/3.jpeg"></div>
+        <div class="frame"><img src="images/4.jpeg"></div>
+        <div class="frame"><img src="images/5.jpeg"></div>
+        <div class="frame"><img src="images/6.jpeg"></div>
+    </div>
+</div>
+
+<!-- MODAL 1 -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<h2>🌹 Feliz San Valentín, Mi Amor 🌹</h2>
+<p>
+Este 14 de febrero no es solo una fecha más, es un recordatorio de lo afortunada que soy
+desde aquel <strong>08 de febrero de 2022</strong>, mi vida cambió para siempre.
+Ese día no comenzó solo una fecha… comenzó nuestra historia, comenzaron nuestras risas,
+nuestros sueños y cada recuerdo que hoy guarda este pequeño museo del amor.
+Gracias por caminar conmigo, por elegirme cada día y por convertir lo simple en algo mágico.
+Si volviera al pasado, te elegiría una y mil veces más. 💫
+Eres mi presente más bonito y mi futuro favorito. ❤️
+</p>
+
+<button id="btnPregunta">💘 Te tengo una pregunta...</button>
+</div>
+</div>
+
+<!-- MODAL 2 -->
+<div class="modal" id="modalPregunta">
+  <div class="modal-content">
+      <h2>💞 ¿Quieres ser mi San Valentín? 💞</h2>
+      <button id="btnSi">Sí 💖</button>
+      <button id="btnNo">No 🙈</button>
+  </div>
+</div>
+
+<!-- MODAL FINAL -->
+<div class="modal" id="modalFinal">
+  <div class="modal-content modal-final">
+      <h2>💘 Te espero y te amo ❤️</h2>
+      <p>Prometo hacer de este día algo inolvidable ✨</p>
+      <button class="close-final" id="cerrarFinal">Cerrar 💕</button>
+  </div>
+</div>
+
+<script>
+const modal = document.getElementById("modal");
+const modalPregunta = document.getElementById("modalPregunta");
+const modalFinal = document.getElementById("modalFinal");
+
+document.getElementById("btnMensaje").addEventListener("click", () => {
+    modal.classList.add("active");
+});
+
+document.getElementById("btnPregunta").addEventListener("click", () => {
+    modalPregunta.classList.add("active");
+});
+
+const btnSi = document.getElementById("btnSi");
+const btnNo = document.getElementById("btnNo");
+
+let escala = 1;
+
+// 😈 BOTÓN NO HUYE
+btnNo.addEventListener("mouseover", () => {
+    const container = modalPregunta.querySelector(".modal-content");
+    const maxX = container.clientWidth - btnNo.offsetWidth;
+    const maxY = container.clientHeight - btnNo.offsetHeight;
+
+    const randomX = Math.random() * maxX - (maxX/2);
+    const randomY = Math.random() * maxY - (maxY/2);
+
+    btnNo.style.position = "relative";
+    btnNo.style.left = randomX + "px";
+    btnNo.style.top = randomY + "px";
+});
+
+// 😂 También hace crecer el SI si intenta tocar NO
+btnNo.addEventListener("click", () => {
+    escala += 0.3;
+    btnSi.style.transform = `scale(${escala})`;
+});
+
+// 💖 CUANDO DICE QUE SÍ
+btnSi.addEventListener("click", () => {
+    modalPregunta.classList.remove("active");
+
+    // Cambiamos el texto dinámicamente sin borrar tu diseño
+    modalFinal.querySelector("h2").innerHTML = "💘 Te amo ❤️";
+    modalFinal.querySelector("p").innerHTML = "Sabía que dirías que sí jajaja 😘<br>Prometo hacer de este día algo inolvidable ✨";
+
+    modalFinal.classList.add("active");
+});
+
+document.getElementById("cerrarFinal").addEventListener("click", () => {
+    modalFinal.classList.remove("active");
+    modal.classList.remove("active");
+});
+
+/* Corazones */
+function crearCorazon(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+setInterval(crearCorazon, 300);
+</script>
+
+
+</body>
+</html>
